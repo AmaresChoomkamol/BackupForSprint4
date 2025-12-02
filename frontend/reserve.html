@@ -22,9 +22,21 @@
     </header>
     <main>
         <div class="main-table">
-            <div id="reservation-info" class="reservation-info" style="display: none; margin-bottom: 20px; padding: 15px; background-color: #e9ecef; border-radius: 8px;">
-                <h3 id="reservation-status">Reservation Status: Loading...</h3>
-                <p id="reservation-period-detail"></p>
+            
+            <div id="reservation-info" class="reservation-info" style="display: none; margin-bottom: 20px; padding: 15px; background-color: #f8f9fa; border-left: 5px solid #007bff; border-radius: 4px;">
+                <div style="margin-bottom: 5px;">
+                    <strong data-cy="current-message" style="font-size: 1.17em;">Reservation is ...</strong>
+                </div>
+                <div style="color: #666;">
+                    <span data-cy="current-period">Period: ...</span>
+                </div>
+                
+                <div style="margin-top: 10px;">
+                    <strong data-cy="next-message">Next reservation period:</strong>
+                </div>
+                <div style="color: #666;">
+                    <span data-cy="next-period">Period: ...</span>
+                </div>
             </div>
 
             <h2 id="declaration-status" class="ecors-declared-plan">Loading...</h2>
@@ -43,17 +55,23 @@
             </div>
 
             <div id="reservation-section" style="display: none;">
-                <hr style="margin: 20px 0;">
+                <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
                 
-                <h3>Reserved Courses</h3>
-                <p id="total-credits">Total Credits Reserved: 0</p>
-                <table class="ecors-table" id="reserved-table" style="margin-bottom: 30px; width: 100%;">
+                <h3 data-cy="core-courses-header">Core Courses</h3>
+                <div id="core-courses-list" style="margin-bottom: 30px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px;"></div>
+
+                <h3>Your Reservations</h3>
+                <p style="font-weight: bold; color: #333; margin-bottom: 10px;" data-cy="reservation-message">
+                    Total Credits Reserved: <span data-cy="total-reserved-credits">0</span> / <span data-cy="total-limit-credits">22</span>
+                </p>
+                
+                <table class="ecors-table" id="reserved-table" style="margin-bottom: 30px; width: 100%; border-collapse: collapse;">
                     <thead>
-                        <tr>
-                            <th>Code</th>
-                            <th>Title</th>
-                            <th>Credits</th>
-                            <th>Action</th>
+                        <tr style="background-color: #003366; color: white;">
+                            <th style="padding: 10px; text-align: left;">Code</th>
+                            <th style="padding: 10px; text-align: left;">Title</th>
+                            <th style="padding: 10px; text-align: center;">Credits</th>
+                            <th style="padding: 10px; text-align: center;">Action</th>
                         </tr>
                     </thead>
                     <tbody id="reserved-tbody">
@@ -61,13 +79,13 @@
                 </table>
 
                 <h3>Course Offerings</h3>
-                <table class="ecors-table" id="offerings-table" style="width: 100%;">
+                <table class="ecors-table" id="offerings-table" style="width: 100%; border-collapse: collapse;">
                     <thead>
-                        <tr>
-                            <th>Code</th>
-                            <th>Title</th>
-                            <th>Credits</th>
-                            <th>Action</th>
+                        <tr style="background-color: #f1f1f1; color: #333;">
+                            <th style="padding: 10px; text-align: left;">Code</th>
+                            <th style="padding: 10px; text-align: left;">Title</th>
+                            <th style="padding: 10px; text-align: center;">Credits</th>
+                            <th style="padding: 10px; text-align: center;">Action</th>
                         </tr>
                     </thead>
                     <tbody id="offerings-tbody">

@@ -1,7 +1,14 @@
 const courseService = require('../services/courseService')
 
 function toCamel(obj) {
-    if (Array.isArray(obj)) return obj.map(v => toCamel(v));
+    if (obj instanceof Date) {
+        return obj;
+    }
+
+    if (Array.isArray(obj)) {
+        return obj.map(v => toCamel(v));
+    }
+
     if (obj !== null && typeof obj === 'object') {
         const newObj = {};
         for (const key in obj) {

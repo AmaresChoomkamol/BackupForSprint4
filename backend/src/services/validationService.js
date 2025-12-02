@@ -1,19 +1,21 @@
-const periodRepo = require('../repositories/periodRepository')
+const periodRepo = require('../repositories/periodRepository');
+const testController = require('../controllers/testController'); 
 
 const checkReservationPeriod = async () => {
-    const now = new Date()
-    const activePeriod = await periodRepo.findActivePeriod(now)
+    const mocked = testController.getMockedTime();
+    const now = mocked ? mocked : new Date();
+    
+    const activePeriod = await periodRepo.findActivePeriod(now);
 
     if (!activePeriod) {
-        const err = new Error("Cannot perform this action because the reservation period is currently closed.")
-        err.status = 403
-        err.code = "RESERVATION_CLOSED"
-        throw err
+        const err = new Error("Cannot perform this action because the reservation period is currently closed.");
+        err.status = 403;
+        err.code = "RESERVATION_CLOSED";
+        throw err;
     }
-
-    return activePeriod
-}
+    return activePeriod;
+};
 
 module.exports = {
     checkReservationPeriod
-}
+};
