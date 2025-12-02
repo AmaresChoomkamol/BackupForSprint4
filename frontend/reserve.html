@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Declaration & Reservation</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/keycloak-js/24.0.1/keycloak.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/logo_sit.png" alt="SIT Logo">
+        </div>
+        <h1>Study Plan Declaration and Course Reservation</h1>
+        <nav>
+            <div id="user-info" style="display: none;">
+                <span class="ecors-fullname">Welcome, </span>
+                <button class="ecors-button-signout">Sign Out</button>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div class="main-table">
+            <div id="reservation-info" class="reservation-info" style="display: none; margin-bottom: 20px; padding: 15px; background-color: #e9ecef; border-radius: 8px;">
+                <h3 id="reservation-status">Reservation Status: Loading...</h3>
+                <p id="reservation-period-detail"></p>
+            </div>
+
+            <h2 id="declaration-status" class="ecors-declared-plan">Loading...</h2>
+
+            <div id="declare-section" style="display: none; margin-bottom: 30px;">
+                <h3>Declare Your Major</h3>
+                <div class="declare-form">
+                    <label for="study-plan-dropdown">Select Major:</label>
+                    <select id="study-plan-dropdown" class="ecors-dropdown-plan">
+                        <option value="">-- Select Major --</option>
+                    </select>
+                    <button id="declare-button" class="ecors-button-declare" disabled>Declare</button>
+                    <button id="change-button" class="ecors-button-change" style="display: none;" disabled>Change</button>
+                    <button id="cancel-button" class="ecors-button-cancel" style="display: none;">Cancel Declaration</button>
+                </div>
+            </div>
+
+            <div id="reservation-section" style="display: none;">
+                <hr style="margin: 20px 0;">
+                
+                <h3>Reserved Courses</h3>
+                <p id="total-credits">Total Credits Reserved: 0</p>
+                <table class="ecors-table" id="reserved-table" style="margin-bottom: 30px; width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Title</th>
+                            <th>Credits</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reserved-tbody">
+                        </tbody>
+                </table>
+
+                <h3>Course Offerings</h3>
+                <table class="ecors-table" id="offerings-table" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Title</th>
+                            <th>Credits</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="offerings-tbody">
+                        </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+    <footer>
+        <p>© 2025 School of Information Technology, KMUTT</p>
+    </footer>
+
+    <dialog class="ecors-dialog">
+        <p class="ecors-dialog-message"></p>
+        <div class="dialog-buttons"></div>
+    </dialog>
+
+    <script type="module" src="reserve.js"></script>
+</body>
+</html>

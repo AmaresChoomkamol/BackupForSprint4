@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model declared_plans {
+  student_id          String                @id @db.Char(11)
+  plan_id             Int?
+  status              declared_plans_status @default(DECLARED)
+  created_at          DateTime              @default(now()) @db.DateTime(0)
+  updated_at          DateTime              @default(now()) @updatedAt @db.DateTime(0)
+  course_reservations course_reservations[]
+  study_plans         study_plans?          @relation(fields: [plan_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "declared_plans_ibfk_1")
+
+  @@index([plan_id], map: "plan_id")
+}
+
+model study_plans {
+  id                Int                 @id @default(autoincrement())
+  plan_code         String              @unique(map: "plan_code") @db.Char(2)
+  name_eng          String              @db.VarChar(60)
+  name_th           String              @db.VarChar(100)
+  declared_plans    declared_plans[]
+  plan_core_courses plan_core_courses[]
+}
+
+model course_offerings {
+  id                  Int                   @id @default(autoincrement())
+  semester_id         Int
+  course_id           Int
+  capacity            Int
+  semesters           semesters             @relation(fields: [semester_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "course_offerings_ibfk_1")
+  courses             courses               @relation(fields: [course_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "course_offerings_ibfk_2")
+  course_reservations course_reservations[]
+
+  @@unique([semester_id, course_id], map: "semester_id")
+  @@index([course_id], map: "course_id")
+}
+
+model course_reservations {
+  student_id         String           @db.Char(11)
+  course_offering_id Int
+  reserved_at        DateTime         @default(now()) @db.DateTime(0)
+  course_offerings   course_offerings @relation(fields: [course_offering_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "course_reservations_ibfk_1")
+  declared_plans     declared_plans   @relation(fields: [student_id], references: [student_id], onDelete: NoAction, onUpdate: NoAction, map: "course_reservations_ibfk_2")
+
+  @@id([student_id, course_offering_id])
+  @@index([course_offering_id], map: "course_offering_id")
+}
+
+model courses {
+  id                Int                 @id @default(autoincrement())
+  code              String              @unique(map: "code") @db.Char(6)
+  title             String              @db.VarChar(100)
+  credits           Int
+  course_offerings  course_offerings[]
+  plan_core_courses plan_core_courses[]
+}
+
+model plan_core_courses {
+  plan_id     Int
+  course_id   Int
+  study_plans study_plans @relation(fields: [plan_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "plan_core_courses_ibfk_1")
+  courses     courses     @relation(fields: [course_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "plan_core_courses_ibfk_2")
+
+  @@id([plan_id, course_id])
+  @@index([course_id], map: "course_id")
+}
+
+model reservation_periods {
+  id                      Int       @id @default(autoincrement())
+  semester_id             Int
+  start_datetime          DateTime  @db.DateTime(0)
+  end_datetime            DateTime  @db.DateTime(0)
+  cumulative_credit_limit Int
+  is_active               Boolean   @default(true)
+  semesters               semesters @relation(fields: [semester_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "reservation_periods_ibfk_1")
+
+  @@index([semester_id], map: "semester_id")
+}
+
+model semesters {
+  id                  Int                   @id @default(autoincrement())
+  name                String                @unique(map: "name") @db.VarChar(6)
+  start_date          DateTime              @db.Date
+  end_date            DateTime              @db.Date
+  course_offerings    course_offerings[]
+  reservation_periods reservation_periods[]
+}
+
+enum declared_plans_status {
+  DECLARED
+  CANCELLED
+}
